@@ -9,7 +9,9 @@
   const link = document.getElementById('open');
   const destination = new URL(link.href);
   const incoming = new URLSearchParams(location.search);
-  for (const key of ['tree', 'settings', 'share']) {
+  const tree = new URLSearchParams(location.hash.slice(1)).get('tree') ?? incoming.get('tree');
+  if (tree !== null) destination.hash = new URLSearchParams({ tree }).toString();
+  for (const key of ['settings', 'share']) {
     if (incoming.has(key)) destination.searchParams.set(key, incoming.get(key));
   }
   link.href = destination.href;
