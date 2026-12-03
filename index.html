@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Merry Christmas</title>
+<a id="open" href="https://himo-group.feishuapp.com/app/app_17k82t6wweu/merry-christmas/" rel="noreferrer">打开圣诞树</a>
+<script>
+  const link = document.getElementById('open');
+  const destination = new URL(link.href);
+  const incoming = new URLSearchParams(location.search);
+  for (const key of ['tree', 'settings', 'share']) {
+    if (incoming.has(key)) destination.searchParams.set(key, incoming.get(key));
+  }
+  link.href = destination.href;
+  location.replace(destination.href);
+</script>
+</html>
